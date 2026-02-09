@@ -17,6 +17,7 @@ export default function AuthPageClient() {
   const [submitting, setSubmitting] = useState(false);
   const [verificationSent, setVerificationSent] = useState(false);
   const [verified, setVerified] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const { signIn, signUp } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -222,6 +223,38 @@ export default function AuthPageClient() {
                     </div>
                   </div>
 
+                  <AnimatePresence mode="wait">
+                    {mode === "signup" && (
+                      <motion.div
+                        key="terms"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <label className="flex items-start gap-3 cursor-pointer group">
+                          <input
+                            type="checkbox"
+                            checked={agreedToTerms}
+                            onChange={(e) => setAgreedToTerms(e.target.checked)}
+                            className="mt-0.5 w-4 h-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500/20 cursor-pointer"
+                          />
+                          <span className="text-xs text-gray-500 leading-relaxed">
+                            I agree to the{" "}
+                            <Link href="/terms" target="_blank" className="text-indigo-600 hover:text-indigo-700 underline">
+                              Terms & Conditions
+                            </Link>{" "}
+                            and{" "}
+                            <Link href="/privacy" target="_blank" className="text-indigo-600 hover:text-indigo-700 underline">
+                              Privacy Policy
+                            </Link>
+                            , and confirm that I have read and understood them.
+                          </span>
+                        </label>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
                   {error && (
                     <motion.p
                       initial={{ opacity: 0 }}
@@ -234,8 +267,8 @@ export default function AuthPageClient() {
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="w-full flex items-center justify-center gap-2 py-3 bg-gray-900 hover:bg-gray-800 disabled:bg-gray-400 text-white text-sm font-medium rounded-xl transition-all duration-200 mt-6"
+                    disabled={submitting || (mode === "signup" && !agreedToTerms)}
+                    className="w-full flex items-center justify-center gap-2 py-3 bg-gray-900 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-sm font-medium rounded-xl transition-all duration-200 mt-6"
                   >
                     {submitting ? (
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -252,7 +285,11 @@ export default function AuthPageClient() {
           </div>
 
           <p className="text-center text-xs text-gray-400 mt-6">
-            By continuing, you agree to our Terms of Service
+            <Link href="/terms" className="hover:text-gray-600 underline transition-colors">Terms & Conditions</Link>
+            {" "}&middot;{" "}
+            <Link href="/privacy" className="hover:text-gray-600 underline transition-colors">Privacy Policy</Link>
+            {" "}&middot;{" "}
+            <Link href="/refund" className="hover:text-gray-600 underline transition-colors">Refund Policy</Link>
           </p>
       </motion.div>
     </div>

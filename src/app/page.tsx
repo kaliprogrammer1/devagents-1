@@ -815,6 +815,24 @@ function PricingSection() {
             </button>
           </motion.div>
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="text-center text-[13px] text-gray-400 mt-10"
+        >
+          All plans are subject to our{" "}
+          <Link href="/refund" className="text-indigo-500 hover:text-indigo-600 underline transition-colors">
+            Refund Policy
+          </Link>
+          . 7-day refund window for first-time subscribers.{" "}
+          <Link href="/terms" className="text-indigo-500 hover:text-indigo-600 underline transition-colors">
+            Terms & Conditions
+          </Link>{" "}
+          apply.
+        </motion.p>
       </div>
     </section>
   );
@@ -823,24 +841,39 @@ function PricingSection() {
 function Footer() {
   return (
     <footer className="border-t border-gray-100 py-16 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="text-[15px] font-semibold text-gray-900">DevAgents</div>
-        <div className="flex gap-8 text-[13px] text-gray-400">
-          <Link href="/product" className="hover:text-gray-600 transition-colors">
-            Product
-          </Link>
-          <Link href="#pricing" className="hover:text-gray-600 transition-colors">
-            Pricing
-          </Link>
-          <Link href="/docs" className="hover:text-gray-600 transition-colors">
-            Docs
-          </Link>
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
+          <div className="text-[15px] font-semibold text-gray-900">DevAgents</div>
+          <div className="flex gap-8 text-[13px] text-gray-400">
+            <Link href="/product" className="hover:text-gray-600 transition-colors">
+              Product
+            </Link>
+            <Link href="#pricing" className="hover:text-gray-600 transition-colors">
+              Pricing
+            </Link>
+            <Link href="/docs" className="hover:text-gray-600 transition-colors">
+              Docs
+            </Link>
             <Link href="/enterprise" className="hover:text-gray-600 transition-colors">
               Enterprise
             </Link>
+          </div>
         </div>
-        <div className="text-[12px] text-gray-300">
-          2026 DevAgents. All rights reserved.
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
+          <div className="text-[12px] text-gray-300">
+            2026 DevAgents. All rights reserved.
+          </div>
+          <div className="flex gap-6 text-[12px] text-gray-400">
+            <Link href="/privacy" className="hover:text-gray-600 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-gray-600 transition-colors">
+              Terms & Conditions
+            </Link>
+            <Link href="/refund" className="hover:text-gray-600 transition-colors">
+              Refund Policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
